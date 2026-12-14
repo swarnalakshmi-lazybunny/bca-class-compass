@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Student data (subjects, tasks) is read/written from the browser Supabase client under RLS scoped to user_id; no server functions needed.
+- Default BCA subjects are seeded by a trigger on auth.users signup, not in app code.
+- 75% rule math lives in src/lib/attendance.ts with tests in src/test/attendance.test.ts.
