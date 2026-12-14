@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { attendancePercent, classesNeeded } from "@/lib/attendance";
 import { cn } from "@/lib/utils";
+import { ExamCountdown, QuickNotes, notesQuery, settingsQuery } from "@/components/ExamAndNotes";
 
 const subjectsQuery = queryOptions({
   queryKey: ["subjects"],
@@ -44,6 +45,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     Promise.all([
       context.queryClient.ensureQueryData(subjectsQuery),
       context.queryClient.ensureQueryData(tasksQuery),
+      context.queryClient.ensureQueryData(settingsQuery),
+      context.queryClient.ensureQueryData(notesQuery),
     ]),
   component: Dashboard,
   errorComponent: () => <p className="p-8 text-destructive">Could not load your dashboard.</p>,
@@ -78,8 +81,10 @@ function Dashboard() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-12 px-5 py-8">
+        <ExamCountdown />
         <Attendance />
         <Tasks />
+        <QuickNotes />
       </main>
     </div>
   );
