@@ -33,3 +33,5 @@ use the editor.
 - Student data (subjects, tasks) is read/written from the browser Supabase client under RLS scoped to user_id; no server functions needed.
 - Default BCA subjects are seeded by a trigger on auth.users signup, not in app code.
 - 75% rule math lives in src/lib/attendance.ts with tests in src/test/attendance.test.ts.
+- Exam and notes UI lives in src/components/ExamAndNotes.tsx; dashboard loader preloads its queries to keep initial reads consistent.
+- Countdown uses local calendar dates via src/lib/exam.ts, avoiding timezone shifts in whole-day calculations.

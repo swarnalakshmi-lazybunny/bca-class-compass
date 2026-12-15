@@ -4,7 +4,9 @@ import { CalendarClock, NotebookPen, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
 import { Textarea } from "@/components/ui/textarea";
 import { daysUntil } from "@/lib/exam";
 
@@ -30,6 +32,7 @@ export function ExamCountdown() {
   const { data } = useSuspenseQuery(settingsQuery);
   const saved = data?.exam_date ?? "";
   const [date, setDate] = useState(saved);
+  const [calendarOpen, setCalendarOpen] = useState(false);
   useEffect(() => setDate(saved), [saved]);
 
   const save = useMutation({
@@ -66,13 +69,22 @@ export function ExamCountdown() {
         {saved && <p className="mt-1 text-sm opacity-80">Starts on {new Date(saved + "T00:00").toLocaleDateString(undefined, { dateStyle: "long" })}</p>}
       </div>
       <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} className="flex gap-2">
-        <Input
-          type="date"
-          aria-label="Exam start date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="bg-background text-foreground"
-        />
+        <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+          <PopoverTrigger asChild>
+            <Button type="button" variant="outline" aria-label="Exam start date" className="bg-background text-foreground">
+              <CalendarClock className="mr-2 h-4 w-4" />
+              {date ? format(new Date(date + "T00:00"), "PPP") : "Pick a date"}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0 pointer-events-auto" align="end">
+            <Calendar
+              mode="single"
+              selected={date ? new Date(date + "T00:00") : undefined}
+              onSelect={(selected) => { setDate(selected ? format(selected, "yyyy-MM-dd") : ""); setCalendarOpen(false); }}
+              className="p-3 pointer-events-auto"
+            />
+          </PopoverContent>
+        </Popover>
         <Button type="submit" variant="secondary" disabled={save.isPending}>Save</Button>
       </form>
     </section>
@@ -111,6 +123,7 @@ export function QuickNotes() {
       if (error) throw error;
     },
     onSuccess: refresh,
+    onError: () => toast.error("Could not delete note"),
   });
 
   return (

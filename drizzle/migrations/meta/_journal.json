@@ -15,6 +15,13 @@
       "when": 1797261197680,
       "tag": "0001_exam_date_and_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797313916078,
+      "tag": "0002_notes_subject_ownership",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+ALTER POLICY "own notes" ON public.notes TO authenticated USING (user_id = (select auth.uid())) WITH CHECK (user_id = (select auth.uid()) AND EXISTS (SELECT 1 FROM public.subjects WHERE subjects.id = notes.subject_id AND subjects.user_id = (select auth.uid())));
